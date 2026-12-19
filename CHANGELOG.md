@@ -4,6 +4,8 @@ All notable changes to this package are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-19
+
 ### Added
 
 - `Signals`: an `AsyncSequence` of delivered signals, with `add`, `remove`, `registered`, `next()` and `close()`. A port of `async-signal` 0.2.15 (RFC-0049).
