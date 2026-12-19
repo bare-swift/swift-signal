@@ -192,7 +192,9 @@ final class DedicatedThread: @unchecked Sendable {
         self.body = body
         let context = Unmanaged.passRetained(self).toOpaque()
         let result = pthread_create(&thread, nil, { context in
-            let me = Unmanaged<DedicatedThread>.fromOpaque(context!).takeRetainedValue()
+            // The parameter is optional on Linux and not on Darwin.
+            let raw: UnsafeMutableRawPointer? = context
+            let me = Unmanaged<DedicatedThread>.fromOpaque(raw!).takeRetainedValue()
             var all = sigset_t()
             sigfillset(&all)
             pthread_sigmask(SIG_UNBLOCK, &all, nil)
